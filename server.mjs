@@ -1,12 +1,15 @@
 import express from "express";
 import cors from "cors";
+import { mkdirSync } from "fs";
 import Database from "better-sqlite3";
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// Database setup
-const db = new Database("wishes.db");
+// Database setup — use /app/data for Railway persistent volume
+const dbDir = process.env.RAILWAY_ENVIRONMENT ? "/app/data" : ".";
+mkdirSync(dbDir, { recursive: true });
+const db = new Database(`${dbDir}/wishes.db`);
 db.pragma("journal_mode = WAL");
 db.exec(`
   CREATE TABLE IF NOT EXISTS wishes (
