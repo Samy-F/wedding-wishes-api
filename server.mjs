@@ -41,6 +41,13 @@ app.post("/api/wishes", (req, res) => {
   res.status(201).json({ id: result.lastInsertRowid, name, message, time });
 });
 
+// DELETE a wish by id
+app.delete("/api/wishes/:id", (req, res) => {
+  const result = db.prepare("DELETE FROM wishes WHERE id = ?").run(req.params.id);
+  if (result.changes === 0) return res.status(404).json({ error: "Not found" });
+  res.json({ deleted: true });
+});
+
 app.listen(PORT, () => {
   console.log(`Wishes API running on port ${PORT}`);
 });
