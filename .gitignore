@@ -1,0 +1,4 @@
+node_modules
+wishes.db
+wishes.db-wal
+wishes.db-shm
